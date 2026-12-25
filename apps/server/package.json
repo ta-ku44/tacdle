@@ -1,0 +1,27 @@
+{
+  "name": "server",
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "typecheck": "cf workers types && tsrs",
+    "fmt": "prettier . --write",
+    "fmt:check": "prettier . --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "dependencies": {
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@hono/cli": "^1.0.0",
+    "cf": "^1.4.0",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.3.0"
+  }
+}
