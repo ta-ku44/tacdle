@@ -1,0 +1,24 @@
+name: "CI"
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  server-unit-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/server
+        shell: nix develop -c bash -e {0}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: cachix/install-nix-action@v31.11.5
+      - run: pnpm install --frozen-lockfile
+      - parallel:
+        - run: pnpm run lint
+        - run: pnpm run typecheck
+        - run: pnpm run test
+        - run: pnpm run build
